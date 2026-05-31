@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dev preview: mounts the element and logs its outbound contract events. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>acme-hello — dev</title>
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+    <acme-hello name="Ada"></acme-hello>
+    <script src="main.js" async></script>
+    <script>
+        // The host listens for the microfrontend's events (they bubble + are composed).
+        addEventListener("acme-hello.pinged", e => console.log("pinged:", e.detail))
+        addEventListener("openmfe.analytics", e => console.log("analytics:", e.detail))
+    </script>
+</body>
+</html>

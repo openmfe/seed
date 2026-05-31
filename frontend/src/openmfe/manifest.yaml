@@ -1,0 +1,49 @@
+version: "1.1" # OpenMFE spec version this microfrontend targets
+
+name: Acme Hello
+icon: ./icon.svg
+tag: acme-hello
+
+# Relative URLs resolve against the manifest's own URL; __BACKEND_URL__ is substituted at build.
+url:
+  frontend: ../main.js
+  prerender: __BACKEND_URL__/prerender
+  semantic: __BACKEND_URL__/semantic
+
+publisher:
+  name: Acme Inc.
+  email: dev@example.com
+
+description: >-
+  Minimal OpenMFE example microfrontend. Greets the person named in the "name"
+  attribute and emits an event when the Ping button is clicked.
+documentation: documentation.md
+
+# Inbound interface. Each attribute is described with JSON Schema.
+attributes:
+  - name: name
+    description: The name of the person to greet.
+    required: true
+    schema:
+      type: string
+
+# Outbound interface. Event detail payloads are described with JSON Schema.
+events:
+  - name: acme-hello.pinged
+    description: Fired when the user clicks the Ping button.
+    schema:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The greeted name, echoed back.
+  - name: openmfe.analytics
+    description: Standardised analytics event, per the OpenMFE spec.
+    schema:
+      type: object
+
+# At least one real, working configuration (doubles as a test fixture).
+examples:
+  - description: Greets Ada Lovelace on the page.
+    attributes:
+      name: Ada

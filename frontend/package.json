@@ -1,0 +1,23 @@
+{
+    "name": "acme-hello-frontend",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "build": "rollup -c",
+        "watch": "rollup -c -w",
+        "serve": "node serve.mjs",
+        "dev": "npm run build && (npm run watch & npm run serve)",
+        "validate": "openmfe-validate http://localhost:${MFE_FRONTEND_PORT:-8081}/openmfe/manifest.yaml"
+    },
+    "dependencies": {
+        "@openmfe/manifest": "^0.3.0",
+        "@rollup/plugin-replace": "^6.0.3",
+        "@rollup/plugin-terser": "^1.0.0",
+        "rollup": "^4.60.4",
+        "rollup-plugin-copy": "^3.5.0",
+        "sass": "^1.83.4"
+    }
+}
